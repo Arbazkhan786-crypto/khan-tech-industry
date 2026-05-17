@@ -108,8 +108,16 @@ function Layout({ children }) {
 }
 
 function Home() {
-  const slides = [akLogo, slideLogo, slideFounder, slideTeam]
+  const slides = [akLogo, slideLogo, slideFounder, slideTeam, 'countdown']
+
   const [currentSlide, setCurrentSlide] = useState(0)
+
+  const [homeTimeLeft, setHomeTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  })
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -119,46 +127,82 @@ function Home() {
     return () => clearInterval(timer)
   }, [slides.length])
 
-  const scrollSlider = (sliderClass, direction) => {
-    const slider = document.querySelector(sliderClass)
+  useEffect(() => {
+    const releaseDate = new Date('2026-06-26T00:00:00').getTime()
 
-    if (slider) {
-      slider.scrollBy({
-        left: direction === 'next' ? 560 : -560,
-        behavior: 'smooth',
+    const timer = setInterval(() => {
+      const now = new Date().getTime()
+      const distance = releaseDate - now
+
+      setHomeTimeLeft({
+        days: Math.max(0, Math.floor(distance / (1000 * 60 * 60 * 24))),
+        hours: Math.max(0, Math.floor((distance / (1000 * 60 * 60)) % 24)),
+        minutes: Math.max(0, Math.floor((distance / (1000 * 60)) % 60)),
+        seconds: Math.max(0, Math.floor((distance / 1000) % 60)),
       })
-    }
-  }
+    }, 1000)
+
+    return () => clearInterval(timer)
+  }, [])
 
   return (
     <Layout>
       <section className="home-hero">
-        <div className="hero-left">
-          <div className="company-title">
-            <h1>Khan Tech Industry</h1>
-            <span></span>
-            <span></span>
+  <div className="hero-left">
+    <div className="company-title">
+      <h1>Khan Tech Industry</h1>
+      <span></span>
+      <span></span>
+    </div>
+
+    <p className="hero-desc">
+      Khan Tech Industry is developing next-generation AI-powered operating
+      systems, hardware communication layers, and universal device ecosystems
+      designed to connect every device into one intelligent future platform.
+    </p>
+  </div>
+
+  <div className="hero-right">
+    <div className="logo-box">
+      {slides[currentSlide] === 'countdown' ? (
+        <div key={currentSlide} className="home-countdown-slide">
+          <p>AOS FIRST VERSION</p>
+          <h3>RELEASING ON</h3>
+          <h2>26 JUNE 2026</h2>
+
+          <div className="home-countdown-boxes">
+            <div>
+              <strong>{String(homeTimeLeft.days).padStart(3, '0')}</strong>
+              <span>DAYS</span>
+            </div>
+
+            <div>
+              <strong>{String(homeTimeLeft.hours).padStart(2, '0')}</strong>
+              <span>HOURS</span>
+            </div>
+
+            <div>
+              <strong>{String(homeTimeLeft.minutes).padStart(2, '0')}</strong>
+              <span>MIN</span>
+            </div>
+
+            <div>
+              <strong>{String(homeTimeLeft.seconds).padStart(2, '0')}</strong>
+              <span>SEC</span>
+            </div>
           </div>
-
-          <p className="hero-desc">
-            Khan Tech Industry is developing next-generation AI-powered operating
-            systems, hardware communication layers, and universal device ecosystems
-            designed to connect every device into one intelligent future platform.
-          </p>
         </div>
-
-        <div className="hero-right">
-          <div className="logo-box">
-            <img
-              key={currentSlide}
-              src={slides[currentSlide]}
-              alt="Khan Tech Industry Slide"
-              className="slide-image"
-            />
-          </div>
-        </div>
-      </section>
-
+      ) : (
+        <img
+          key={currentSlide}
+          src={slides[currentSlide]}
+          alt="Khan Tech Industry Slide"
+          className="slide-image"
+        />
+      )}
+    </div>
+  </div>
+</section>
       <section className="future-slider-section">
         <div className="slider-header">
           <p className="ecosystem-tag">OUR ECOSYSTEM</p>
@@ -510,36 +554,99 @@ const coreSlides = [
   core14,
   core15,
 ]
+const releaseDate = new Date('2026-06-26T00:00:00').getTime()
+const [timeLeft, setTimeLeft] = useState({
+  days: 0,
+  hours: 0,
+  minutes: 0,
+  seconds: 0,
+})
+
+useEffect(() => {
+  const timer = setInterval(() => {
+    const now = new Date().getTime()
+    const distance = releaseDate - now
+
+    setTimeLeft({
+      days: Math.max(0, Math.floor(distance / (1000 * 60 * 60 * 24))),
+      hours: Math.max(0, Math.floor((distance / (1000 * 60 * 60)) % 24)),
+      minutes: Math.max(0, Math.floor((distance / (1000 * 60)) % 60)),
+      seconds: Math.max(0, Math.floor((distance / 1000) % 60)),
+    })
+  }, 1000)
+
+  return () => clearInterval(timer)
+}, [])
   return (
     <Layout>
-      <section className="project-hero">
-        <div className="project-left">
-          <p className="project-tag">FIRST CORE PROJECT</p>
+     <section className="project-hero dark-aos-hero">
+  <div className="project-left">
+    <p className="project-tag">FIRST CORE PROJECT</p>
 
-          <h1 className="project-title">
-            AOS
-          </h1>
+    <h1 className="project-title">
+      AOS
+    </h1>
 
-          <h2 className="project-subtitle">
-            Universal AI Operating System
-          </h2>
+    <p className="aos-hero-line">
+      ONE OS. ONE INTELLIGENCE. ONE FUTURE.
+    </p>
 
-          <p className="project-description">
-            A universal AI-powered operating system designed to adapt,
-            connect, and evolve with every device, creating a smarter
-            and more unified digital future.
-          </p>
+    <p className="project-description">
+      A universal AI-powered operating system designed to adapt,
+      connect, and evolve with every device, creating a smarter
+      and more unified digital future.
+    </p>
+
+    <div className="release-card">
+
+      <div className="release-date">
+        <span>AOS FIRST VERSION</span>
+
+        <h3>RELEASING ON</h3>
+
+        <h2>26 JUNE 2026</h2>
+      </div>
+
+      <div className="countdown-boxes">
+
+        <div>
+          <strong>{String(timeLeft.days).padStart(3, '0')}</strong>
+          <span>DAYS</span>
         </div>
 
-        <div className="project-right">
-          <div className="project-image-box">
-            <img
-              src={aos1}
-              alt="AOS Universal Operating System"
-            />
-          </div>
+        <div>
+          <strong>{String(timeLeft.hours).padStart(2, '0')}</strong>
+          <span>HOURS</span>
         </div>
-      </section>
+
+        <div>
+          <strong>{String(timeLeft.minutes).padStart(2, '0')}</strong>
+          <span>MINUTES</span>
+        </div>
+
+        <div>
+          <strong>{String(timeLeft.seconds).padStart(2, '0')}</strong>
+          <span>SECONDS</span>
+        </div>
+
+      </div>
+
+      <p className="countdown-line">
+        COUNTDOWN TO A NEW ERA
+      </p>
+
+    </div>
+  </div>
+
+  <div className="project-right">
+    <div className="project-image-box">
+      <img
+        src={aos1}
+        alt="AOS Universal Operating System"
+      />
+    </div>
+  </div>
+</section>
 
       <section className="aos-gallery-section">
         <div className="section-heading">

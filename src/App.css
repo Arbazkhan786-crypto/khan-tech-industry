@@ -1424,3 +1424,238 @@ nav a:hover{
     font-size:26px;
   }
 }
+/* =========================
+   DARK AOS HERO
+========================= */
+
+.dark-aos-hero{
+  min-height:100vh;
+  width:100%;
+  padding:120px 5% 60px;
+
+  display:grid;
+  grid-template-columns:45% 55%;
+  align-items:center;
+  gap:40px;
+
+  background:
+    radial-gradient(circle at 75% 45%, rgba(14,165,233,0.25), transparent 35%),
+    radial-gradient(circle at 70% 70%, rgba(37,99,235,0.18), transparent 30%),
+    linear-gradient(135deg,#020617,#030712,#000814);
+
+  overflow:hidden;
+}
+
+.dark-aos-hero .project-tag{
+  color:#38bdf8;
+  font-size:18px;
+  letter-spacing:8px;
+  font-weight:800;
+  margin-bottom:25px;
+}
+
+.dark-aos-hero .project-title{
+  font-size:150px;
+  line-height:0.9;
+  color:white;
+  font-weight:1000;
+  margin-bottom:20px;
+  letter-spacing:-5px;
+  text-shadow:0 0 35px rgba(56,189,248,0.35);
+}
+
+.aos-hero-line{
+  color:white;
+  font-size:20px;
+  letter-spacing:5px;
+  margin-bottom:30px;
+  font-weight:700;
+}
+
+.dark-aos-hero .project-description{
+  color:#dbeafe;
+  font-size:24px;
+  line-height:1.7;
+  max-width:620px;
+  margin-bottom:40px;
+}
+
+.dark-aos-hero .project-image-box{
+  width:100%;
+  height:650px;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+
+.dark-aos-hero .project-image-box img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 0 35px rgba(56,189,248,0.3));
+}
+
+/* COUNTDOWN */
+
+.release-card{
+  max-width:650px;
+  border:1px solid rgba(56,189,248,0.35);
+  background:rgba(15,23,42,0.55);
+  border-radius:20px;
+  padding:28px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 30px rgba(14,165,233,0.15);
+}
+
+.release-date span{
+  color:#38bdf8;
+  letter-spacing:4px;
+  font-size:15px;
+  font-weight:800;
+}
+
+.release-date h3{
+  color:white;
+  font-size:22px;
+  margin:10px 0;
+  letter-spacing:4px;
+}
+
+.release-date h2{
+  color:#38bdf8;
+  font-size:46px;
+  font-weight:1000;
+  letter-spacing:5px;
+}
+
+.countdown-boxes{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:28px;
+}
+
+.countdown-boxes div{
+  background:rgba(2,6,23,0.9);
+  border:1px solid rgba(56,189,248,0.25);
+  border-radius:16px;
+  padding:20px 10px;
+  text-align:center;
+}
+
+.countdown-boxes strong{
+  display:block;
+  color:white;
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.countdown-boxes span{
+  color:#cbd5e1;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.countdown-line{
+  margin-top:20px;
+  text-align:center;
+  color:#cbd5e1;
+  letter-spacing:4px;
+  font-size:13px;
+}
+
+/* MOBILE */
+
+@media(max-width:1050px){
+
+  .dark-aos-hero{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .dark-aos-hero .project-title{
+    font-size:90px;
+  }
+
+  .dark-aos-hero .project-description{
+    margin:auto auto 35px;
+    font-size:18px;
+  }
+
+  .release-card{
+    margin:auto;
+  }
+
+  .countdown-boxes{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .dark-aos-hero .project-image-box{
+    height:360px;
+  }
+
+}
+.home-countdown-slide{
+  width:100%;
+  height:100%;
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(14,165,233,0.35), transparent 35%),
+    linear-gradient(135deg,#020617,#020817,#000814);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+  text-align:center;
+  animation:slideFade 1.2s ease-in-out;
+}
+
+.home-countdown-slide p{
+  color:#38bdf8;
+  font-size:16px;
+  letter-spacing:4px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.home-countdown-slide h3{
+  font-size:24px;
+  letter-spacing:4px;
+  margin-bottom:12px;
+}
+
+.home-countdown-slide h2{
+  color:#38bdf8;
+  font-size:42px;
+  font-weight:1000;
+  letter-spacing:4px;
+  margin-bottom:30px;
+}
+
+.home-countdown-boxes{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+.home-countdown-boxes div{
+  border:1px solid rgba(56,189,248,0.35);
+  border-radius:16px;
+  background:rgba(15,23,42,0.75);
+  padding:18px 8px;
+}
+
+.home-countdown-boxes strong{
+  display:block;
+  font-size:36px;
+  margin-bottom:8px;
+}
+
+.home-countdown-boxes span{
+  color:#cbd5e1;
+  font-size:12px;
+  letter-spacing:2px;
+}
